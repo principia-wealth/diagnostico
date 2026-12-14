@@ -79,9 +79,11 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 6px;color:var(--de
 .ruler div.on::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;border-radius:50%;background:inherit;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);transform:translate(-50%,-50%)}
 .rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;font-size:13px;color:#8A8F98;text-align:center;margin-top:-4px}
 .rl .on{color:var(--ink);font-weight:700}
-.ans{margin:0;font-size:16px}
-.ans b{font-weight:700}
-.why{margin:0;font-size:15px;color:var(--mute)}
+.why{margin:2px 0 0;font-size:17px;line-height:1.5;color:var(--deep)}
+.ans{margin:0;font-size:14px;color:#7A7F88;padding-top:8px;border-top:1px dashed var(--line)}
+.ans b{font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 20px;border-radius:12px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:10;max-width:calc(100% - 32px)}
+.toast a{color:#fff;font-weight:700;margin-left:8px}
 
 .cta{background:var(--pale);border-top:3px solid var(--navy)}
 .cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 48px;align-items:center}
@@ -126,7 +128,7 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
 #pdf .score .fx{font-size:15px}
 #pdf .score small{font-size:11px}
 #pdf .scale div{height:5px}
-#pdf .scale-l{font-size:9px}
+#pdf .scale-l{font-size:8px}
 #pdf h1{font-size:22px;margin-bottom:6px;line-height:1.12}
 #pdf .lead{font-size:11.5px;margin-bottom:8px}
 #pdf .tally{max-width:none;margin-bottom:6px}
@@ -147,7 +149,9 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
 #pdf .ruler div,#pdf .ruler div.on{height:5px}
 #pdf .ruler div.on::after{width:11px;height:11px;border-width:2px}
 #pdf .rl{font-size:8.5px;margin-top:-1px}
-#pdf .ans{font-size:9.5px;line-height:1.3}
+#pdf .why{font-size:9.6px;line-height:1.35;margin:0}
+#pdf .gaps.n3,#pdf .gaps.n1{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pdf .ans{font-size:9px;line-height:1.3;padding-top:3px}
 #pdf .pc{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--navy);color:#fff;padding:12px 16px}
 #pdf .pc b{font-size:14px;display:block}
 #pdf .pc span{font-size:11px;color:#C9D6EC}
@@ -161,13 +165,13 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}
   <div class="acts" id="acts" hidden>
     <button class="btn sec" id="pdfbtn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Baixar PDF</button>
     <button class="btn sec" id="copybtn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Copiar link do resultado</button>
-    <a class="btn pri" id="topcal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar conversa</a>
+    <a class="btn pri" id="topcal" href="#" target="_blank" rel="noopener" data-agenda><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar reunião</a>
   </div>
 </div></header>
 <main id="app">
 <div class="wrap empty"><h1>Seu diagnóstico de carteira</h1><p class="lead">Carregando o resultado...</p></div>
 </main>
-<footer><div class="wrap"><p class="note" id="aviso" aria-live="polite"></p>Conteúdo educativo baseado nas suas respostas. Não é recomendação de investimento. Os textos descrevem situações comuns e não analisam ativos específicos.</div></footer>
+<footer><div class="wrap">Conteúdo educativo baseado nas suas respostas. Não é recomendação de investimento. Os textos descrevem situações comuns e não analisam ativos específicos.</div></footer>
 <div id="pdf" aria-hidden="true"></div>
 
 <script id="motor">
@@ -317,7 +321,7 @@ function ctx(d){
 function gaps(R, curto){
   if(!R.lacunas.length) return `<div class="ok">Suas respostas mostram política escrita, regra de decisão e um papel definido para cada investimento. Nenhuma lacuna relevante.</div>`;
   const zeros = R.pontos.some(p=>p===0);
-  return `<div class="gaps">${R.lacunas.map((k,i)=>`<article class="gap${zeros?'':' mild'}"><p class="p">Prioridade ${i+1}</p><h3>${esc(QUIZ.LAC[k][0])}</h3><p>${esc(QUIZ.LAC[k][1])}</p></article>`).join('')}</div>`;
+  return `<div class="gaps n${R.lacunas.length}">${R.lacunas.map((k,i)=>`<article class="gap${zeros?'':' mild'}"><p class="p">Prioridade ${i+1}</p><h3>${esc(QUIZ.LAC[k][0])}</h3><p>${esc(QUIZ.LAC[k][1])}</p></article>`).join('')}</div>`;
 }
 function dims(d, R, comPorque){
   return `<div class="dims">${QUIZ.Q.map((q,i)=>{
@@ -326,7 +330,7 @@ function dims(d, R, comPorque){
     const lab = [2,1,0].map(k=>`<span class="${k===n?'on':''}">${NIVEL[k].n}</span>`).join('');
     return `<article class="dim"><div class="top"><h3>${esc(q.nome)}</h3><span class="pt" style="color:${NIVEL[n].t}">${p}/10</span></div>
       <div class="ruler" role="img" aria-label="Sua resposta está no nível ${NIVEL[n].n}">${pos}</div><div class="rl">${lab}</div>
-      <p class="ans"><b>Você respondeu:</b> ${esc(q.op[d.resp[i]])}</p>${comPorque?`<p class="why">${esc(q.arg)}</p>`:''}</article>`;
+      <p class="why">${esc(q.arg)}</p><p class="ans"><b>Sua resposta:</b> ${esc(q.op[d.resp[i]])}</p></article>`;
   }).join('')}</div>`;
 }
 
@@ -358,14 +362,14 @@ function render(d){
     <p class="sub">A régua mostra onde a sua resposta se posiciona: frágil, parcial ou sólida.</p>
     ${dims(d, R, true)}
   </div></section>
-  <section class="cta"><div class="wrap">
+  <section class="cta" id="agenda"><div class="wrap">
     <div>
       <h2>Vamos conversar sobre o seu resultado?</h2>
-      <p class="sub" style="margin:0">Em 45 minutos, passamos juntos pelo seu diagnóstico. Sem custo e sem apresentação de produto.</p>
+      <p class="sub" style="margin:0">Em 45 minutos, sem custo, passamos juntos pelo seu diagnóstico. Se fizer sentido para você, mostro também como a Principia pode contribuir.</p>
       <ul><li>Revisamos as prioridades que apareceram aqui</li><li>Entendemos o seu momento e os seus objetivos</li><li>Você sai sabendo por onde começar</li></ul>
     </div>
     <div class="go">
-      <a class="btn pri big" href="${esc(url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Escolher um horário na agenda</a>
+      <a class="btn pri big" href="${esc(url)}" target="_blank" rel="noopener" data-agenda><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar reunião</a>
       <small>Conversa com Vinicius Ramires · você escolhe o dia e o horário</small>
     </div>
     <div id="cal"></div>
@@ -376,10 +380,11 @@ function render(d){
   <div class="hx">${scoreBox(R)}<div><h1>${esc(titulo(R))}</h1><p class="lead">${esc(F.frase)}</p>${resumo(R)}${ctx(d)}</div></div>
   <h2>${titGaps}</h2>${gaps(R)}
   <h2>Sua resposta em cada dimensão</h2>${dims(d, R, false)}
-  <div class="pc" id="pdfcta"><div><b>Vamos conversar sobre o seu resultado?</b><span>Conversa de 45 minutos com Vinicius Ramires: ${CAL_TXT}</span></div><a>Agendar conversa</a></div>
+  <div class="pc" id="pdfcta"><div><b>Vamos conversar sobre o seu resultado?</b><span>Conversa de 45 minutos com Vinicius Ramires: ${CAL_TXT}</span></div><a>Agendar reunião</a></div>
   <p class="pf">Conteúdo educativo baseado nas suas respostas. Não é recomendação de investimento. Principia Wealth.</p>`;
 
   tentarAgenda(notas);
+  setTimeout(()=>{ if(!$('pdfbtn').hidden) LIBS.reduce((p,s)=>p.then(()=>carregar(s)),Promise.resolve()).catch(()=>{}); }, 1500);
 }
 
 // ---------- PDF ----------
@@ -405,25 +410,42 @@ async function gerarPDF(){
   return doc;
 }
 const NOME = 'Diagnostico de carteira - Principia Wealth.pdf';
+function aviso(html, ms){
+  let el=$('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
+  el.innerHTML=html; el.hidden=!html; clearTimeout(aviso.t); if(html && ms) aviso.t=setTimeout(()=>{el.hidden=true;},ms);
+}
 async function baixar(){
   if(!atual) return;
-  const btn=$('pdfbtn'), aviso=$('aviso'); btn.disabled=true; aviso.textContent='Gerando o PDF...';
+  const btn=$('pdfbtn'); btn.disabled=true; aviso('Gerando o PDF...');
   try{
     const doc = await gerarPDF();
-    if(downloads){ await downloads.save({filename:NOME, data:doc.output('blob')}); }
-    else doc.save(NOME);
-    aviso.textContent='';
+    const blob = doc.output('blob');
+    if(downloads){ await downloads.save({filename:NOME, data:blob}); aviso('',0); }
+    else{
+      const u=URL.createObjectURL(blob), a=document.createElement('a');
+      a.href=u; a.download=NOME; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+      aviso(`PDF gerado. Se o download não começar, <a href="${u}" target="_blank" rel="noopener">abra o PDF aqui</a>.`, 15000);
+      setTimeout(()=>URL.revokeObjectURL(u), 120000);
+    }
   }catch(e){
-    aviso.textContent = e && e.code==='declined' ? '' : 'Não foi possível gerar o PDF agora. Tente novamente em instantes.';
+    aviso(e && e.code==='declined' ? '' : 'Não foi possível gerar o PDF agora. Tente novamente em instantes.', 8000);
   }finally{ btn.disabled=false; }
 }
 $('pdfbtn').addEventListener('click', baixar);
 
+// Botões de agenda: rolam até a agenda embutida; sem ela (dentro do Claude), o de cima rola até o bloco e o de baixo abre o Cal.com
+document.addEventListener('click', e=>{
+  const a = e.target.closest('[data-agenda]'); if(!a) return;
+  const cal = $('cal'), embutida = cal && cal.classList.contains('on');
+  if(embutida){ e.preventDefault(); cal.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  if(a.id==='topcal'){ e.preventDefault(); $('agenda').scrollIntoView({behavior:'smooth',block:'start'}); }
+});
+
 // Copiar link: alternativa quando este visualizador não permite baixar arquivos
 $('copybtn').addEventListener('click', async ()=>{
   const link = (naClaude ? PAGE_URL : location.href.split('#')[0]) + location.hash;
-  try{ await navigator.clipboard.writeText(link); $('aviso').textContent='Link copiado. Guarde-o para voltar a este resultado.'; }
-  catch(e){ $('aviso').textContent='Link do resultado: '+link; }
+  try{ await navigator.clipboard.writeText(link); aviso('Link copiado. Guarde-o para voltar a este resultado.',5000); }
+  catch(e){ aviso('Link do resultado: '+esc(link),15000); }
 });
 
 if(naClaude && claude.use){
