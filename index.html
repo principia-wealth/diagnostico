@@ -262,8 +262,8 @@ if(typeof module!=='undefined') module.exports=QUIZ;
 
 <script>
 {
-const CAL_LINK = 'vinicius-ramires-principia-wealth/45min-diagnostico';
-const CAL_TXT = 'cal.com/vinicius-ramires-principia-wealth/45min-diagnostico';
+const CAL_LINK = 'vinicius-ramires-principia-wealth/60min-diagnostico';
+const CAL_TXT = 'cal.com/vinicius-ramires-principia-wealth/60min-diagnostico';
 const PAGE_URL = 'https://claude.ai/artifact/DC4vBEn6tWSYGwtVgVq6ce';
 const EXEMPLO = '#d1-aacbcbbbcbcbbc';
 const LIBS = ['https://cdn.jsdelivr.net/npm/html2canvas-pro@2.6.6/dist/html2canvas-pro.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'];
@@ -366,7 +366,7 @@ function render(d){
   <section class="cta" id="agenda"><div class="wrap">
     <div>
       <h2>Vamos conversar sobre o seu resultado?</h2>
-      <p class="sub" style="margin:0">Em 45 minutos, sem custo, passamos juntos pelo seu diagnóstico. Se fizer sentido para você, mostro também como a Principia pode contribuir.</p>
+      <p class="sub" style="margin:0">Em 60 minutos, sem custo, passamos juntos pelo seu diagnóstico. Se fizer sentido para você, mostro também como a Principia pode contribuir.</p>
       <ul><li>Revisamos as prioridades que apareceram aqui</li><li>Entendemos o seu momento e os seus objetivos</li><li>Você sai sabendo por onde começar</li></ul>
     </div>
     <div class="go">
@@ -381,7 +381,7 @@ function render(d){
   <div class="hx">${scoreBox(R)}<div><h1>${esc(titulo(R))}</h1><p class="lead">${esc(F.frase)}</p>${resumo(R)}${ctx(d)}</div></div>
   <h2>${titGaps}</h2>${gaps(R)}
   <h2>Sua resposta em cada dimensão</h2>${dims(d, R, false)}
-  <div class="pc" id="pdfcta"><div><b>Vamos conversar sobre o seu resultado?</b><span>Reunião de 45 minutos com Vinicius Ramires, sem custo. Clique para escolher um horário:</span><u>${CAL_TXT}</u></div><a>Agendar reunião &rarr;</a></div>
+  <div class="pc" id="pdfcta"><div><b>Vamos conversar sobre o seu resultado?</b><span>Reunião de 60 minutos com Vinicius Ramires, sem custo. Clique para escolher um horário:</span><u>${CAL_TXT}</u></div><a>Agendar reunião &rarr;</a></div>
   <p class="pf">Conteúdo educativo baseado nas suas respostas. Não é recomendação de investimento. Principia Wealth.</p>`;
 
   tentarAgenda(notas);
@@ -461,11 +461,11 @@ function tentarAgenda(notas){
   if(window.__calTentado || naClaude) return; window.__calTentado = true;
   try{
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "45min-diagnostico", {origin:"https://app.cal.com"});
+    Cal("init", "60min-diagnostico", {origin:"https://app.cal.com"});
     Cal.config = Cal.config || {};
     Cal.config.forwardQueryParams = true;
-    Cal.ns["45min-diagnostico"]("inline", {elementOrSelector:"#cal", config:{layout:"month_view", useSlotsViewOnSmallScreen:"true", notes:notas}, calLink:CAL_LINK});
-    Cal.ns["45min-diagnostico"]("ui", {hideEventTypeDetails:false, layout:"month_view"});
+    Cal.ns["60min-diagnostico"]("inline", {elementOrSelector:"#cal", config:{layout:"month_view", useSlotsViewOnSmallScreen:"true", notes:notas}, calLink:CAL_LINK});
+    Cal.ns["60min-diagnostico"]("ui", {hideEventTypeDetails:false, layout:"month_view"});
     const tag = document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
     if(tag){ tag.addEventListener('load', () => { const c=$('cal'); if(c) c.classList.add('on'); }); }
   }catch(e){}
