@@ -427,6 +427,8 @@ function tentarAgenda(notas){
     Cal.config.forwardQueryParams = true;
     Cal.ns["60min-diagnostico"]("inline", {elementOrSelector:"#cal", config:{layout:"month_view", useSlotsViewOnSmallScreen:"true", notes:notas}, calLink:CAL_LINK});
     Cal.ns["60min-diagnostico"]("ui", {hideEventTypeDetails:false, layout:"month_view"});
+    // Se o Cal.com não encontrar o evento, esconde a agenda e o botão passa a abrir o Cal.com em outra aba
+    Cal.ns["60min-diagnostico"]("on", {action:"linkFailed", callback:() => { const c=$('cal'); if(c) c.classList.remove('on'); }});
     const tag = document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
     if(tag){ tag.addEventListener('load', () => { const c=$('cal'); if(c) c.classList.add('on'); }); }
   }catch(e){}
@@ -440,7 +442,7 @@ function iniciar(){
   if(d) render(d); else vazio();
   window.scrollTo(0,0);
 }
-window.addEventListener('hashchange', iniciar);
+window.addEventListener('hashchange', () => { if(naClaude) iniciar(); else location.reload(); });
 iniciar();
 }
 </script>
